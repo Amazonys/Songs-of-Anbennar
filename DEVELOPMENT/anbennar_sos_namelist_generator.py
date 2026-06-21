@@ -468,10 +468,17 @@ class AnbennarNamelistGenerator:
                 
                 self.dedup_names.add(name)
                 
-                # Wastelands is uncapped - everything goes straight into main_list.
-                # Other races cap at 512, overflow goes to deprio (and later also
-                # gets folded into Wastelands).
-                if race == "Wastelands" or len(main_list) < 512:
+                # SoS struggles to display names 11+ characters long. Route long
+                # names straight to deprio overflow, regardless of whether the
+                # main list has hit its 512 cap yet. Wastelands is uncapped, but
+                # the length restriction still applies to it.
+                too_long = len(name) >= 11
+                
+                if race == "Wastelands":
+                    main_list.append(name)
+                elif too_long:
+                    deprio_list.append(name)
+                elif len(main_list) < 512:
                     main_list.append(name)
                 else:
                     deprio_list.append(name)
