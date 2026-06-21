@@ -1,0 +1,5 @@
+VERSION: "1.0",
+NAME: "Songs of Anbennar",
+DESC: "A conversion of races and world to Anbennar themes.",
+AUTHOR: "Amyzonis",
+INFO: "",
