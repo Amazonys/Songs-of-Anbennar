@@ -1,4 +1,4 @@
-PLAYABLE: true,
+PLAYABLE: false,
 PROPERTIES: {
 	HEIGHT: 12,
 	WIDTH: 13,
